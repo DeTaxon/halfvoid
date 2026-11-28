@@ -204,7 +204,7 @@ GenerateILFile := !() -> void
 				loadObj(line.var3)
 				out^ << "	brtrue label" << line.var2 << "\n"
 			case "jmp"
-				out^ << "	br label" << line.var1 << "\n"
+				out^ << "	br label" << line.var2 << "\n"
 			case "label"
 				out^ << "label" << line.var1 << ":\n"
 			case "call_start"
