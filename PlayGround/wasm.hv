@@ -1,0 +1,6 @@
+
+WasmTest := !(int argc, char^^ argv) -> void
+{
+	printf("Hello world\n")
+}
+

@@ -2,3 +2,4 @@ c.out
 c.exe
 Objs/*
 Tools/Closure/*.bin
+PlayGround/Asm/*.bin
