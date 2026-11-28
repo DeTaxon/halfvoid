@@ -195,6 +195,9 @@ detective_run:
 	$(TimeF) $(gdb_tui) ./halfvoid  -nonstop -run show_bm -g -C0 StandardHVLibrary -C0 ExperimentalLibrary -C0 PlayGround -C1 Detective -o /tmp/det.ll  --vk vk.xml
 im:
 	$(TimeF) $(gdb_tui) ./halfvoid  -nonstop -run show_bm -g -C0 StandardHVLibrary -C0 ExperimentalLibrary -C0 PlayGround PlayGround/Im.hv  --vk vk.xml
+
+wasm:
+	$(TimeF) $(gdb_tui) ./halfvoid  -entry WasmTest -g -C0 StandardHVLibrary -C0 ExperimentalLibrary -C0 PlayGround PlayGround/wasm.hv -o /tmp/wasm.ll
 	
 clean: 
 	rm -f out.ll WinObj.o a.exe a.out 

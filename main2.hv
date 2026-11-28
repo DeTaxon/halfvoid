@@ -11,6 +11,9 @@ RunFunc := !() -> void
 	// FlacTest()
 	// OpusTest()
 	// ClosureTest()
+}
+tstElf := !()-> void	
+{
 
 	codeBase := 0x40000
 
