@@ -179,6 +179,13 @@ AppendClass BoxFile
 		WorkBag.works.Push(err)
 	}
 }
+// CreateDetachedError := !(Str msg, BoxFile^ file) -> void
+// {
+// 	err := new CWorkDetachedFileError
+// 	err.itFile = file
+// 	err.itError = msg
+// 	WorkBag.works.Push(err)
+// }
 
 ReloadFileOldData := class
 {
