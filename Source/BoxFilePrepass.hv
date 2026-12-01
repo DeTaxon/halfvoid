@@ -1,0 +1,89 @@
+
+BoxFileParseContext := class
+{
+	itClassAppends := Vector.{Token^}
+	classes := Vector.{Token^}
+
+	Prepare := !(BoxFile^ file) -> void
+	{
+		itr := file.fileTokens
+
+		if itr == null
+			return void
+
+		itr = itr.Down
+
+		while itr != null
+		{
+			prepareObj(itr)
+			itr = itr.Right
+		}
+
+	}
+
+	prepareObj := !(Token^ obj) -> void
+	{
+		if obj.Down?.GetValue() == "AppendClass"
+		{
+			itClassAppends.Push(obj)
+		}
+	}
+
+	Apply := !(ReloadFileOldData^ oldData) -> void
+	{
+		ApplyClassAppends(oldData)
+	}
+
+	ApplyClassAppends := !(ReloadFileOldData^ oldData) -> void
+	{
+		for itr : itClassAppends
+		{
+			name := itr.Down.Right->{TokenIndent^}.Value
+			root := itr.Down.Right.Right
+
+			itFile := itr.Line.File
+
+			hash := ComputeHash(root)
+			oldAppend := Token^
+
+			if oldData != null
+			{
+				for it : oldData.ClassAppends
+				{
+					if it.0 != name
+						continue
+					if it.2 != hash
+						continue
+					
+					oldAppend = it.1
+					break
+				}
+
+			}
+
+			if oldAppend != null
+			{
+				itFile.ClassAppends.Emplace(name,oldAppend,hash)
+				oldData.UsedClassAppends.Insert(oldAppend)
+				HotloadStream << "Kept old AppendClass " << name << "\n"
+			}else{
+				if oldData != null
+				{
+					cls := intGetClass2(name)->{BoxClassBody^}
+					if cls != null 
+					{
+						oldData.ctx.ReloadClasses.PushUniq(cls->{BoxClassBody^})
+						cls.Appends.Emplace(itFile,root)
+						HotloadStream << "Added append to class " << name << "\n"
+					}else{
+						itFile.CreateDetachedError(root.MakeError("Append class not found"))
+						return void
+					}
+				}
+					
+				itFile.ClassAppends.Emplace(name,root,hash)
+				classAppends[name].Push(root)
+			}
+		}
+	}
+}
