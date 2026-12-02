@@ -328,14 +328,14 @@ main := !(Vector.{char^} args) -> int
 
 	// CodeFiles[^].ParseAppends2()
 	parseFiles.Apply(null)
+	InitInternalsTypes()
+	InitLambda()
+	CreateStrType()
+	InitInternals()
 	CodeFiles[^].StartParseFile()
-
 
 	TaskYield() //TODO remove it after internal types become part of compiler
 
-	CreateStrType()
-	InitInternalsTypes()
-	InitInternals()
 	CreateBuiltinsDynamicArrays()
 
 	for spc : CodeSpaces
@@ -346,7 +346,6 @@ main := !(Vector.{char^} args) -> int
 	WorkBag.DoWork()
 
 	InitTaskLocal()
-	InitLambda()
 
 	if not SelfBuild
 		ExposeClasses()

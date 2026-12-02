@@ -2,7 +2,8 @@
 BoxFileParseContext := class
 {
 	itClassAppends := Vector.{Token^}
-	classes := Vector.{Token^}
+	itClasses := Vector.{Token^}
+	itFuncs := Vector.{Token^}
 
 	Prepare := !(BoxFile^ file) -> void
 	{
@@ -26,12 +27,220 @@ BoxFileParseContext := class
 		if obj.Down?.GetValue() == "AppendClass"
 		{
 			itClassAppends.Push(obj)
+		}else if obj.Down?.Right?.GetValue() == ":="
+		{
+			name := Str
+			nameObj := obj.Down
+			isSuffix := false
+
+			switch nameObj is
+			{
+			case TokenString
+				name = nameObj.Value
+				isSuffix = true
+			case TokenIndent
+				name = nameObj.Value
+			case void
+				assert(false)
+			}
+
+			right := nameObj.Right.Right
+
+			cls := PClassParser(right)
+
+			if cls.IsFound()
+			{
+				itClasses.Push(obj)
+				return void
+			}
+			fnc := PFunctionParser(right)
+
+			if fnc.IsFound()
+			{
+				itFuncs.Push(obj)
+				return void
+			}
 		}
 	}
 
 	Apply := !(ReloadFileOldData^ oldData) -> void
 	{
 		ApplyClassAppends(oldData)
+		ApplyClasses(oldData)
+		ApplyFuncs(oldData)
+	}
+
+	ApplyFuncs := !(ReloadFileOldData^ oldData) -> void
+	{
+		for it : itFuncs
+		{
+			name := Str
+			nameObj := it.Down
+			isSuffix := false
+
+			switch nameObj is
+			{
+			case TokenString
+				name = nameObj.Value
+				isSuffix = true
+			case TokenIndent
+				name = nameObj.Value
+			case void
+				assert(false)
+			}
+
+			right := nameObj.Right.Right
+
+			itFile := it.Line.File
+
+			CurrentFile = itFile
+			CurrentScope = itFile
+
+			fnc := PFunctionParser(right)
+			assert(fnc.IsFound())
+
+			if name[0] == '#'
+			{
+				if oldData == null // TODO hotload commands?
+				{
+					CreateUserCommand(name,fnc&,right)
+				}
+				continue
+			}
+			if oldData != null
+			{
+				hsh := fnc.ComputeHeaderHash()
+
+				foundFunc := BoxFuncTemplateBody^
+				for it : oldData.Functions
+				{
+					if it.GetHeaderHash() == hsh and name == it.Name
+					{
+						foundFunc = it
+						break
+					}
+				}
+
+				if foundFunc != null
+				{
+					if foundFunc.GetFullHash() != fnc.ComputeHash()
+					{
+						HotloadStream << "Function "<< foundFunc.Name << " changed its content\n"
+						foundFunc.ReloadFunctions(oldData.ctx,fnc&,itFile.fileData)
+					}
+
+					itFile.Functions.Push(foundFunc)
+					oldData.UsedFunctions.Insert(foundFunc)
+					continue
+				}
+			}
+
+			itFile.CreateFunc(name,isSuffix,fnc&,right)
+		}
+	}
+
+	ApplyClasses := !(ReloadFileOldData^ oldData) -> void
+	{
+		for itr : itClasses
+		{
+			name := Str
+			nameObj := itr.Down
+			isSuffix := false
+
+			switch nameObj is
+			{
+			case TokenString
+				name = nameObj.Value
+				isSuffix = true
+			case TokenIndent
+				name = nameObj.Value
+			case void
+				assert(false)
+			}
+
+			right := nameObj.Right.Right
+
+			cls := PClassParser(right)
+
+			assert(cls.IsFound())
+
+			itFile := itr.Line.File
+
+			CurrentFile = itFile
+			CurrentScope = itFile
+
+			hash := cls.ComputeHash(itFile.fileData)
+			if oldData != null
+			{
+				if not cls.IsTemplate() 
+				{
+					foundClass := BoxClassBody^
+
+					for it : oldData.FileClasses
+					{
+						if it.Name == name
+						{
+							foundClass = it
+							break
+						}
+					}
+
+					if foundClass != null
+					{
+						dHsh := cls.ComputeHash(itFile.fileData)
+						if foundClass.hash != dHsh
+						{
+							//TODO extends tokens
+							foundClass.ParentTokens.Destroy()
+							foundClass.ParentTokens.Push(cls.parents[^])
+							foundClass.Body = cls.bodyToken
+							foundClass.hash = dHsh
+
+							oldData.ctx.ReloadClasses.PushUniq(foundClass)
+						}
+
+						oldData.UsedFileClasses.Insert(foundClass)
+						itFile.FileClasses.Push(foundClass)
+
+						continue
+					}
+
+				}else{
+					foundTemplate := BoxClassTemplateBody^
+
+					for it : oldData.FileClassTemplates
+					{
+						if it.ItName == name
+						{
+							//TODO reload body
+							foundTemplate = it
+							break
+						}
+					}
+
+					if foundTemplate != null
+					{
+						//TODO check change of hash
+						oldData.UsedFileClassTemplates.Insert(foundTemplate)
+						itFile.FileClassTemplates.Push(foundTemplate)
+
+						continue
+					}
+				}
+			}
+
+			CurrentCodeSpace = itFile.ThisCodeSpace
+			newObj := itFile.AddClass(name,cls&)
+
+			switch newObj is
+			{
+			case BoxClassBody
+				if classAppends.Contain(name)
+				{
+					newObj.Appends.Emplace(itFile,classAppends[name][^])
+				}
+			}
+		}
 	}
 
 	ApplyClassAppends := !(ReloadFileOldData^ oldData) -> void
