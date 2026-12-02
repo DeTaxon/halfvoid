@@ -4,6 +4,7 @@ BoxFileParseContext := class
 	itClassAppends := Vector.{Token^}
 	itClasses := Vector.{Token^}
 	itFuncs := Vector.{Token^}
+	itTypedefs := Vector.{Token^}
 
 	Prepare := !(BoxFile^ file) -> void
 	{
@@ -60,6 +61,12 @@ BoxFileParseContext := class
 				itFuncs.Push(obj)
 				return void
 			}
+
+			if right.GetValue() == "type"
+			{
+				itTypedefs.Push(obj)
+				return void
+			}
 		}
 	}
 
@@ -68,6 +75,7 @@ BoxFileParseContext := class
 		ApplyClassAppends(oldData)
 		ApplyClasses(oldData)
 		ApplyFuncs(oldData)
+		ApplyTypedefs(oldData)
 	}
 
 	ApplyFuncs := !(ReloadFileOldData^ oldData) -> void
@@ -292,6 +300,42 @@ BoxFileParseContext := class
 					
 				itFile.ClassAppends.Emplace(name,root,hash)
 				classAppends[name].Push(root)
+			}
+		}
+	}
+	ApplyTypedefs := !(ReloadFileOldData^ oldData) -> void
+	{
+		for it : itTypedefs
+		{
+			name := Str
+			nameObj := it.Down
+			isSuffix := false
+
+			switch nameObj is
+			{
+			case TokenString
+				name = nameObj.Value
+				isSuffix = true
+			case TokenIndent
+				name = nameObj.Value
+			case void
+				assert(false)
+			}
+
+			right := nameObj.Right.Right
+
+			itFile := it.Line.File
+
+			CurrentFile = itFile
+			CurrentScope = itFile
+			CurrentCodeSpace = itFile.ThisCodeSpace
+
+			res := TryParseTypedefTemplate(it)
+
+			if res != null
+			{
+				itFile.Typedefs.Push(res)
+				CurrentCodeSpace.Types[name] = res
 			}
 		}
 	}
