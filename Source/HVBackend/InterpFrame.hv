@@ -50,6 +50,7 @@ MCInterpFuncFrame := class
 			stackData = AllocateOnStack(HVInterpreterStackData->TypeSize)->{HVInterpreterStackData^}
 			oldFirstFrame = FirstInterpFrame
 			FirstInterpFrame = this&
+			memset(stackData,0,HVInterpreterStackData->TypeSize)
 		// }else{
 		// 	stackData = FirstInterpFrame.stackData
 		// }
