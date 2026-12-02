@@ -203,53 +203,6 @@ BoxFile := class extend BoxUnit
 		}
 
 	}
-	ParseTypedefs := !(ReloadFileOldData^ oldData = null) -> void
-	{
-		if fileTokens == null
-			return void
-
-		LoadSpace()
-		iter := fileTokens.Down
-		while iter != null
-		{
-			if iter.Down?.Right?.Right?.GetValue() == "type"
-			{
-				if oldData != null
-				{
-					hsh := ComputeHash(iter)
-					foundTypedef := TypedefTemplateVar^
-					for it : oldData.Typedefs
-					{
-						if it.1 == hsh
-						{
-							foundTypedef = it.0
-							break
-						}
-					}
-
-					if foundTypedef != null
-					{
-						Typedefs.Emplace(foundTypedef,hsh)
-						oldData.UsedTypedefs.Insert(foundTypedef)
-
-						iter = iter.Right
-						continue
-					}
-					
-				}
-				res := TryParseTypedefTemplate(iter)
-
-				if res != null
-				{
-					assert(res is TypedefTemplateVar)
-					asTemplate := res->{TypedefTemplateVar^}
-					CurrentCodeSpace.Types[asTemplate.Name] = asTemplate
-					ParsedTokens.Insert(iter)
-				}
-			}
-			iter = iter.Right
-		}
-	}
 	CreateFunc := !(Str newName,bool isSuffix,PFunctionParser^ newFunc,Token^ iter) -> void
 	{
 		fnc := newFunc.CreateObject()
@@ -664,40 +617,41 @@ BoxFile := class extend BoxUnit
 
 			if right.GetValue() == "type"
 			{
-				hash := ComputeHash(itr)
-
-				if oldData != null
-				{
-					oldDef := TypedefTemplateVar^
-
-					for df : oldData.Typedefs
-					{
-						if df.Name == name
-						{
-							oldDef = df
-						}
-					}
-
-					if oldDef?.Value.ItHash != hash
-						oldDef = null
-
-					if oldDef != null
-					{
-						Typedefs.Push(oldDef)
-						oldData.UsedTypedefs.Insert(oldDef)
-						HotloadStream << "Kept old typedef " << name << "\n"
-						return true
-					}
-				}
-			
-				res := TryParseTypedefTemplate(itr)
-
-				if res != null
-				{
-					Typedefs.Push(res)
-					CurrentCodeSpace.Types[name] = res
-					return true
-				}
+				return true
+			// 	hash := ComputeHash(itr)
+			//
+			// 	if oldData != null
+			// 	{
+			// 		oldDef := TypedefTemplateVar^
+			//
+			// 		for df : oldData.Typedefs
+			// 		{
+			// 			if df.Name == name
+			// 			{
+			// 				oldDef = df
+			// 			}
+			// 		}
+			//
+			// 		if oldDef?.Value.ItHash != hash
+			// 			oldDef = null
+			//
+			// 		if oldDef != null
+			// 		{
+			// 			Typedefs.Push(oldDef)
+			// 			oldData.UsedTypedefs.Insert(oldDef)
+			// 			HotloadStream << "Kept old typedef " << name << "\n"
+			// 			return true
+			// 		}
+			// 	}
+			//
+			// 	res := TryParseTypedefTemplate(itr)
+			//
+			// 	if res != null
+			// 	{
+			// 		Typedefs.Push(res)
+			// 		CurrentCodeSpace.Types[name] = res
+			// 		return true
+			// 	}
 			}
 
 			if right.Down?.GetValue() == "enum"
