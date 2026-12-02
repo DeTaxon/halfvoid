@@ -439,116 +439,116 @@ BoxFile := class extend BoxUnit
 
 			if cls.IsFound()
 			{
-				hash := cls.ComputeHash(fileData)
-				if oldData != null
-				{
-					if not cls.IsTemplate() 
-					{
-						foundClass := BoxClassBody^
-
-						for it : oldData.FileClasses
-						{
-							if it.Name == name
-							{
-								foundClass = it
-								break
-							}
-						}
-
-						if foundClass != null
-						{
-							dHsh := cls.ComputeHash(fileData)
-							if foundClass.hash != dHsh
-							{
-								//TODO extends tokens
-								foundClass.ParentTokens.Destroy()
-								foundClass.ParentTokens.Push(cls.parents[^])
-								foundClass.Body = cls.bodyToken
-								foundClass.hash = dHsh
-
-								oldData.ctx.ReloadClasses.PushUniq(foundClass)
-							}
-
-							oldData.UsedFileClasses.Insert(foundClass)
-							FileClasses.Push(foundClass)
-							return true
-						}
-
-					}else{
-						foundTemplate := BoxClassTemplateBody^
-
-						for it : oldData.FileClassTemplates
-						{
-							if it.ItName == name
-							{
-								//TODO reload body
-								foundTemplate = it
-								break
-							}
-						}
-
-						if foundTemplate != null
-						{
-							//TODO check change of hash
-							oldData.UsedFileClassTemplates.Insert(foundTemplate)
-							FileClassTemplates.Push(foundTemplate)
-							return true
-						}
-					}
-				}
-				newObj := AddClass(name,cls&)
-
-				switch newObj is
-				{
-				case BoxClassBody
-					if classAppends.Contain(name)
-					{
-						newObj.Appends.Emplace(this&,classAppends[name][^])
-					}
-				}
+				// hash := cls.ComputeHash(fileData)
+				// if oldData != null
+				// {
+				// 	if not cls.IsTemplate() 
+				// 	{
+				// 		foundClass := BoxClassBody^
+				//
+				// 		for it : oldData.FileClasses
+				// 		{
+				// 			if it.Name == name
+				// 			{
+				// 				foundClass = it
+				// 				break
+				// 			}
+				// 		}
+				//
+				// 		if foundClass != null
+				// 		{
+				// 			dHsh := cls.ComputeHash(fileData)
+				// 			if foundClass.hash != dHsh
+				// 			{
+				// 				//TODO extends tokens
+				// 				foundClass.ParentTokens.Destroy()
+				// 				foundClass.ParentTokens.Push(cls.parents[^])
+				// 				foundClass.Body = cls.bodyToken
+				// 				foundClass.hash = dHsh
+				//
+				// 				oldData.ctx.ReloadClasses.PushUniq(foundClass)
+				// 			}
+				//
+				// 			oldData.UsedFileClasses.Insert(foundClass)
+				// 			FileClasses.Push(foundClass)
+				// 			return true
+				// 		}
+				//
+				// 	}else{
+				// 		foundTemplate := BoxClassTemplateBody^
+				//
+				// 		for it : oldData.FileClassTemplates
+				// 		{
+				// 			if it.ItName == name
+				// 			{
+				// 				//TODO reload body
+				// 				foundTemplate = it
+				// 				break
+				// 			}
+				// 		}
+				//
+				// 		if foundTemplate != null
+				// 		{
+				// 			//TODO check change of hash
+				// 			oldData.UsedFileClassTemplates.Insert(foundTemplate)
+				// 			FileClassTemplates.Push(foundTemplate)
+				// 			return true
+				// 		}
+				// 	}
+				// }
+				// newObj := AddClass(name,cls&)
+				//
+				// switch newObj is
+				// {
+				// case BoxClassBody
+				// 	if classAppends.Contain(name)
+				// 	{
+				// 		newObj.Appends.Emplace(this&,classAppends[name][^])
+				// 	}
+				// }
 				return true
 			}
 			fnc := PFunctionParser(right)
 
 			if fnc.IsFound()
 			{
-				if name[0] == '#'
-				{
-					if oldData == null // TODO hotload commands?
-					{
-						CreateUserCommand(name,fnc&,right)
-					}
-					return true
-				}
-				if oldData != null
-				{
-					hsh := fnc.ComputeHeaderHash()
-
-					foundFunc := BoxFuncTemplateBody^
-					for it : oldData.Functions
-					{
-						if it.GetHeaderHash() == hsh and name == it.Name
-						{
-							foundFunc = it
-							break
-						}
-					}
-
-					if foundFunc != null
-					{
-						if foundFunc.GetFullHash() != fnc.ComputeHash()
-						{
-							HotloadStream << "Function "<< foundFunc.Name << " changed its content\n"
-							foundFunc.ReloadFunctions(oldData.ctx,fnc&,fileData)
-						}
-
-						Functions.Push(foundFunc)
-						oldData.UsedFunctions.Insert(foundFunc)
-						return true
-					}
-				}
-
-				CreateFunc(name,isSuffix,fnc&,right)
+				// if name[0] == '#'
+				// {
+				// 	if oldData == null // TODO hotload commands?
+				// 	{
+				// 		CreateUserCommand(name,fnc&,right)
+				// 	}
+				// 	return true
+				// }
+				// if oldData != null
+				// {
+				// 	hsh := fnc.ComputeHeaderHash()
+				//
+				// 	foundFunc := BoxFuncTemplateBody^
+				// 	for it : oldData.Functions
+				// 	{
+				// 		if it.GetHeaderHash() == hsh and name == it.Name
+				// 		{
+				// 			foundFunc = it
+				// 			break
+				// 		}
+				// 	}
+				//
+				// 	if foundFunc != null
+				// 	{
+				// 		if foundFunc.GetFullHash() != fnc.ComputeHash()
+				// 		{
+				// 			HotloadStream << "Function "<< foundFunc.Name << " changed its content\n"
+				// 			foundFunc.ReloadFunctions(oldData.ctx,fnc&,fileData)
+				// 		}
+				//
+				// 		Functions.Push(foundFunc)
+				// 		oldData.UsedFunctions.Insert(foundFunc)
+				// 		return true
+				// 	}
+				// }
+				//
+				// CreateFunc(name,isSuffix,fnc&,right)
 				return true
 			}
 
