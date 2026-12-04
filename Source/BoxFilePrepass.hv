@@ -6,7 +6,7 @@ BoxFileParseContext := class
 	itFuncs := Vector.{Token^}
 	itTypedefs := Vector.{Token^}
 
-	// itGlobVars := Vector.{Token^}
+	itGlobVars := Vector.{Token^}
 	itTaskLocalVars := Vector.{Token^}
 
 	Prepare := !(BoxFile^ file) -> void
@@ -76,6 +76,13 @@ BoxFileParseContext := class
 				itTaskLocalVars.Push(obj)
 				return void
 			}
+			if right.Down?.GetValue() == "enum"
+			{
+				return void
+			}
+
+			itGlobVars.Push(obj)
+			return void
 		}
 	}
 
@@ -85,6 +92,7 @@ BoxFileParseContext := class
 		ApplyClasses(oldData)
 		ApplyFuncs(oldData)
 		ApplyTypedefs(oldData)
+		ApplyGlobVars()
 	}
 
 	ApplyFuncs := !(ReloadFileOldData^ oldData) -> void
@@ -358,6 +366,39 @@ BoxFileParseContext := class
 
 			vr := new TaskLocalVarDelayed(name,tpObj)
 			CurrentCodeSpace.Globals[name].Push(vr)
+		}
+	}
+	ApplyGlobVars := !() -> void
+	{
+		for it : itGlobVars
+		{
+			name := getName(it)
+
+			iter := it.Down.Right.Right
+
+			isRef := false
+			isThreadLocal := false
+			tpObj := iter
+			if tpObj.GetValue() == "thread_local"
+			{
+				tpObj = tpObj.Right
+				isThreadLocal = true
+			}
+
+			if tpObj.GetValue() == "ref"
+			{
+				tpObj = tpObj.Right
+				isRef = true
+			}
+
+			file := it.Line.File
+
+			vr := new GlobalVar2(name,tpObj,isRef,isThreadLocal)
+			// vr.value = value
+			// vr.ItHash = hash
+			GlobalVars2.Push(vr)
+			file.itGlobalVars.Push(vr)
+			file.ThisCodeSpace.Globals[name].Push(vr)
 		}
 	}
 
