@@ -507,8 +507,8 @@ BoxFile := class extend BoxUnit
 
 			if right.GetValue() == "task_local"
 			{
-				vr := new TaskLocalVarDelayed(name,right.Right)
-				CurrentCodeSpace.Globals[name].Push(vr)
+				// vr := new TaskLocalVarDelayed(name,right.Right)
+				// CurrentCodeSpace.Globals[name].Push(vr)
 
 				return true
 			}
@@ -742,51 +742,6 @@ BoxFile := class extend BoxUnit
 				CreateDetachedError(app.1.MakeError("Append class not found"))
 		}
 	}
-}
-TryParseVarInFile := !(Token^ obj) -> BoxUnit^
-{
-	if obj == null or obj.Down == null
-		return null
-
-	iter := obj.Down
-
-	if iter.Right == null
-		return null
-	if iter.Right?.GetValue() != ":="
-		return null
-
-	name := StringSpan
-	if iter is TokenIndent
-	{
-		name = iter->{TokenIndent^}.Value
-	}else if iter is TokenString
-	{
-		name = StringSpan(iter->{TokenString^}.Value.Str())
-	}
-
-	varToken := iter.Right.Right
-
-	if varToken == null
-		return null
-
-	if varToken.Down?.GetValue() == "enum"
-	{
-		en := TryParseEnum(varToken)
-		assert(en != null)
-		return new TypeVar(name,en.ItType)
-	}
-	
-	if varToken.GetValue() == "thread_local"
-	{
-		return null
-	}
-	
-	if varToken.GetValue() == "task_local"
-	{
-		return new TaskLocalVarDelayed(name,varToken.Right)
-	}
-
-	return null
 }
 
 
