@@ -354,6 +354,8 @@ main := !(Vector.{char^} args) -> int
 
 	GParsedAllFiles.Emit()
 
+	parseFiles.ApplyTaskLocals()
+
 	if NonStopBuild
 	{
 		return EnterCliMode()

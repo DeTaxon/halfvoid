@@ -6,6 +6,9 @@ BoxFileParseContext := class
 	itFuncs := Vector.{Token^}
 	itTypedefs := Vector.{Token^}
 
+	// itGlobVars := Vector.{Token^}
+	itTaskLocalVars := Vector.{Token^}
+
 	Prepare := !(BoxFile^ file) -> void
 	{
 		itr := file.fileTokens
@@ -65,6 +68,12 @@ BoxFileParseContext := class
 			if right.GetValue() == "type"
 			{
 				itTypedefs.Push(obj)
+				return void
+			}
+
+			if right.GetValue() == "task_local"
+			{
+				itTaskLocalVars.Push(obj)
 				return void
 			}
 		}
@@ -338,5 +347,35 @@ BoxFileParseContext := class
 				CurrentCodeSpace.Types[name] = res
 			}
 		}
+	}
+	ApplyTaskLocals := !() -> void
+	{
+		for it : itTaskLocalVars
+		{
+			name := getName(it)
+
+			tpObj := it.Down.Right.Right.Right
+
+			vr := new TaskLocalVarDelayed(name,tpObj)
+			CurrentCodeSpace.Globals[name].Push(vr)
+		}
+	}
+
+	getName := !(Token^ obj) -> Str
+	{
+		name := Str
+		nameObj := obj.Down
+
+		switch nameObj is
+		{
+		case TokenString
+			name = nameObj.Value
+		case TokenIndent
+			name = nameObj.Value
+		case void
+			assert(false)
+		}
+
+		return name
 	}
 }
