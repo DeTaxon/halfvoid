@@ -24,12 +24,13 @@ GlobalVar2 := class extend BoxUnit
 
 	varId := int
 
-	this := !(Str varName,Token^ checkToken,bool isRef) -> void
+	this := !(Str varName,Token^ checkToken,bool isRef,bool isThrLocal) -> void
 	{
 		ItName = varName
 		downToken = checkToken
 		proxy.baseVar = this&
 		isReference = isRef
+		isThreadLocal = isThrLocal
 	}
 	this := !(Str varName,Type^ tp,bool itl) -> void
 	{
@@ -52,10 +53,12 @@ GlobalVar2 := class extend BoxUnit
 
 	GetObjType := virtual !() -> Type^
 	{
+		NotifyUseAndWait()
 		return proxy.GetType()
 	}
 	GetType := virtual !() -> Type^
 	{
+		NotifyUseAndWait()
 		return proxy.GetType()
 	}
 

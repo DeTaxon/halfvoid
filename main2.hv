@@ -1,6 +1,7 @@
 main := !(Vector.{char^} args) -> int
 {
 	RunFunc()
+	printf("yep\n")
 }
 
 RunFunc := !() -> void
