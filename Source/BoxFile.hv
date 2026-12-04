@@ -513,6 +513,58 @@ BoxFile := class extend BoxUnit
 				return true
 			}
 
+			if right.Down?.GetValue() == "enum"
+			{
+				hash := ComputeHash(right)
+
+				if oldData != null
+				{
+					foundEnum := BoxEnum^
+					foundVr := TypeVar^
+
+					for it,ind : oldData.Enums
+					{
+						if ind != name
+							continue
+						if it.2 != hash
+							continue
+						foundEnum = it.0
+						foundVr := it.1
+
+						break
+					}
+
+					if foundEnum != null
+					{
+						entry := ref FileEnums[name]
+						entry.0 = foundEnum
+						entry.1 = foundVr
+						entry.2 = hash
+
+						oldData.UsedEnums.Insert(foundEnum)
+
+						HotloadStream << "Kept enum " << name << "\n"
+					}
+
+				}
+
+				en := TryParseEnum(right)
+				assert(en != null)
+				vr := new TypeVar(name,en.ItType)
+				CurrentCodeSpace.Globals[name].Push(vr)
+				CurrentCodeSpace.Types[name] = en.ItType
+
+				assert(en.ItType != null)
+
+				entry := ref FileEnums[name]
+				entry.0 = en
+				entry.1 = vr
+				entry.2 = hash
+				return true
+			}
+
+			return true
+
 
 			isRef := false
 			isThreadLocal := false
@@ -652,56 +704,6 @@ BoxFile := class extend BoxUnit
 			// 		CurrentCodeSpace.Types[name] = res
 			// 		return true
 			// 	}
-			}
-
-			if right.Down?.GetValue() == "enum"
-			{
-				hash := ComputeHash(right)
-
-				if oldData != null
-				{
-					foundEnum := BoxEnum^
-					foundVr := TypeVar^
-
-					for it,ind : oldData.Enums
-					{
-						if ind != name
-							continue
-						if it.2 != hash
-							continue
-						foundEnum = it.0
-						foundVr := it.1
-
-						break
-					}
-
-					if foundEnum != null
-					{
-						entry := ref FileEnums[name]
-						entry.0 = foundEnum
-						entry.1 = foundVr
-						entry.2 = hash
-
-						oldData.UsedEnums.Insert(foundEnum)
-
-						HotloadStream << "Kept enum " << name << "\n"
-					}
-
-				}
-
-				en := TryParseEnum(right)
-				assert(en != null)
-				vr := new TypeVar(name,en.ItType)
-				CurrentCodeSpace.Globals[name].Push(vr)
-				CurrentCodeSpace.Types[name] = en.ItType
-
-				assert(en.ItType != null)
-
-				entry := ref FileEnums[name]
-				entry.0 = en
-				entry.1 = vr
-				entry.2 = hash
-				return true
 			}
 
 			// printf("failed %s\n",name)
