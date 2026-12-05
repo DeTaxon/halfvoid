@@ -120,6 +120,7 @@ BoxFileParseContext := class
 
 			CurrentFile = itFile
 			CurrentScope = itFile
+			CurrentCodeSpace = itFile.ThisCodeSpace
 
 			fnc := PFunctionParser(right)
 			assert(fnc.IsFound())
@@ -193,6 +194,7 @@ BoxFileParseContext := class
 
 			CurrentFile = itFile
 			CurrentScope = itFile
+			CurrentCodeSpace = itFile.ThisCodeSpace
 
 			hash := cls.ComputeHash(itFile.fileData)
 			if oldData != null
@@ -276,6 +278,7 @@ BoxFileParseContext := class
 			root := itr.Down.Right.Right
 
 			itFile := itr.Line.File
+			CurrentCodeSpace = itFile.ThisCodeSpace
 
 			hash := ComputeHash(root)
 			oldAppend := Token^
