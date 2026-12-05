@@ -6,6 +6,8 @@ BoxFileParseContext := class
 	itFuncs := Vector.{Token^}
 	itTypedefs := Vector.{Token^}
 
+	itEnums := Vector.{Token^}
+
 	itGlobVars := Vector.{Token^}
 	itTaskLocalVars := Vector.{Token^}
 
@@ -78,6 +80,7 @@ BoxFileParseContext := class
 			}
 			if right.Down?.GetValue() == "enum"
 			{
+				itEnums.Push(obj)
 				return void
 			}
 
@@ -93,6 +96,7 @@ BoxFileParseContext := class
 		ApplyFuncs(oldData)
 		ApplyTypedefs(oldData)
 		ApplyGlobVars()
+		ApplyEnums()
 	}
 
 	ApplyFuncs := !(ReloadFileOldData^ oldData) -> void
@@ -358,6 +362,69 @@ BoxFileParseContext := class
 				CurrentCodeSpace.Types[name] = res
 			}
 		}
+	}
+	ApplyEnums := !() -> void
+	{
+
+		for it : itEnums
+		{
+			name := getName(it)
+
+			// hash := ComputeHash(right)
+			//
+			// if oldData != null
+			// {
+			// 	foundEnum := BoxEnum^
+			// 	foundVr := TypeVar^
+			//
+			// 	for it,ind : oldData.Enums
+			// 	{
+			// 		if ind != name
+			// 			continue
+			// 		if it.2 != hash
+			// 			continue
+			// 		foundEnum = it.0
+			// 		foundVr := it.1
+			//
+			// 		break
+			// 	}
+			//
+			// 	if foundEnum != null
+			// 	{
+			// 		entry := ref FileEnums[name]
+			// 		entry.0 = foundEnum
+			// 		entry.1 = foundVr
+			// 		entry.2 = hash
+			//
+			// 		oldData.UsedEnums.Insert(foundEnum)
+			//
+			// 		HotloadStream << "Kept enum " << name << "\n"
+			// 	}
+			//
+			// }
+
+			itFile := it.Line.File
+
+			CurrentFile = itFile
+			CurrentScope = itFile
+			CurrentCodeSpace = itFile.ThisCodeSpace
+
+			right := it.Down.Right.Right
+
+			en := TryParseEnum(right)
+			assert(en != null)
+			vr := new TypeVar(name,en.ItType)
+			CurrentCodeSpace.Globals[name].Push(vr)
+			CurrentCodeSpace.Types[name] = en.ItType
+
+			assert(en.ItType != null)
+
+			entry := ref itFile.FileEnums[name]
+			entry.0 = en
+			entry.1 = vr
+			// entry.2 = hash
+		}
+
 	}
 	ApplyTaskLocals := !() -> void
 	{
