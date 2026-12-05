@@ -87,7 +87,7 @@ Task := class
 
 	resume := virtual !() -> void
 	{
-		itTaskWorker.PendingTasks.Push(this&)
+		itTaskWorker.PendingTasks.PushFront(this&)
 		itTaskWorker.innerNotify()
 	}
 
