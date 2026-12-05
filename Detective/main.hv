@@ -1,8 +1,8 @@
 
-// main := !(Vector.{char^} args) -> void
-// {
-// 	show_bm()
-// }
+main := !(Vector.{char^} args) -> void
+{
+	show_bm()
+}
 show_bm := !() -> void
 {
 	w := 1500
