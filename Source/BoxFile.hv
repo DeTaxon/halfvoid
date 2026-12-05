@@ -355,19 +355,19 @@ BoxFile := class extend BoxUnit
 		if itr.Down?.GetValue() == "AppendClass"
 			return true
 
-		if oldData != null
-		{
-			if itr.Down? is TokenIndent and itr.Down->{TokenIndent^}.Value == "#Module" //TODO hotload modules
+		// if oldData != null
+		// {
+			if itr.Down? is TokenIndent and itr.Down->{TokenIndent^}.Value.Start == "#" //TODO hotload modules
 				return true
 			if itr.Down? is TokenIndent and itr.Down->{TokenIndent^}.Value == "#CreateCallCommand" //TODO hotload user commands
 				return true
-		}
+		// }
 
 		LoadSpace()
 
-		cmd := TryGetCommand(itr)
-		if cmd != null
-			return true
+		// cmd := TryGetCommand(itr)
+		// if cmd != null
+		// 	return true
 
 		if itr.Down?.Right?.GetValue() == ":="
 		{

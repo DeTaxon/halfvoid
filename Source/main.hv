@@ -332,9 +332,12 @@ main := !(Vector.{char^} args) -> int
 	InitLambda()
 	CreateStrType()
 	InitInternals()
-	CodeFiles[^].StartParseFile()
 
-	TaskYield() //TODO remove it after internal types become part of compiler
+	parseFiles.ApplyCommands()
+	// CodeFiles[^].StartParseFile()
+	CodeFiles[^].loaded.Emit()
+
+	// TaskYield() //TODO remove it after internal types become part of compiler
 
 	CreateBuiltinsDynamicArrays()
 

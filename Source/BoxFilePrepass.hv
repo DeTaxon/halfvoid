@@ -11,6 +11,8 @@ BoxFileParseContext := class
 	itGlobVars := Vector.{Token^}
 	itTaskLocalVars := Vector.{Token^}
 
+	itCommands := Vector.{Token^}
+
 	Prepare := !(BoxFile^ file) -> void
 	{
 		itr := file.fileTokens
@@ -30,6 +32,16 @@ BoxFileParseContext := class
 
 	prepareObj := !(Token^ obj) -> void
 	{
+		if obj.Down? is TokenIndent
+		{
+			name := obj.Down->{TokenIndent^}.Value
+			if name.Start == "#"
+			{
+				itCommands.Push(obj)
+				return void
+			}
+		}
+		
 		if obj.Down?.GetValue() == "AppendClass"
 		{
 			itClassAppends.Push(obj)
@@ -469,6 +481,19 @@ BoxFileParseContext := class
 			GlobalVars2.Push(vr)
 			file.itGlobalVars.Push(vr)
 			file.ThisCodeSpace.Globals[name].Push(vr)
+		}
+	}
+	ApplyCommands := !() -> void
+	{
+		for it : itCommands
+		{
+			itFile := it.Line.File
+
+			CurrentFile = itFile
+			CurrentScope = itFile
+			CurrentCodeSpace = itFile.ThisCodeSpace
+			
+			cmd := TryGetCommand(it)
 		}
 	}
 
