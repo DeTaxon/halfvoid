@@ -515,157 +515,158 @@ BoxFile := class extend BoxUnit
 
 			if right.Down?.GetValue() == "enum"
 			{
-				hash := ComputeHash(right)
-
-				if oldData != null
-				{
-					foundEnum := BoxEnum^
-					foundVr := TypeVar^
-
-					for it,ind : oldData.Enums
-					{
-						if ind != name
-							continue
-						if it.2 != hash
-							continue
-						foundEnum = it.0
-						foundVr := it.1
-
-						break
-					}
-
-					if foundEnum != null
-					{
-						entry := ref FileEnums[name]
-						entry.0 = foundEnum
-						entry.1 = foundVr
-						entry.2 = hash
-
-						oldData.UsedEnums.Insert(foundEnum)
-
-						HotloadStream << "Kept enum " << name << "\n"
-					}
-
-				}
-
-				en := TryParseEnum(right)
-				assert(en != null)
-				vr := new TypeVar(name,en.ItType)
-				CurrentCodeSpace.Globals[name].Push(vr)
-				CurrentCodeSpace.Types[name] = en.ItType
-
-				assert(en.ItType != null)
-
-				entry := ref FileEnums[name]
-				entry.0 = en
-				entry.1 = vr
-				entry.2 = hash
 				return true
+				// hash := ComputeHash(right)
+				//
+				// if oldData != null
+				// {
+				// 	foundEnum := BoxEnum^
+				// 	foundVr := TypeVar^
+				//
+				// 	for it,ind : oldData.Enums
+				// 	{
+				// 		if ind != name
+				// 			continue
+				// 		if it.2 != hash
+				// 			continue
+				// 		foundEnum = it.0
+				// 		foundVr := it.1
+				//
+				// 		break
+				// 	}
+				//
+				// 	if foundEnum != null
+				// 	{
+				// 		entry := ref FileEnums[name]
+				// 		entry.0 = foundEnum
+				// 		entry.1 = foundVr
+				// 		entry.2 = hash
+				//
+				// 		oldData.UsedEnums.Insert(foundEnum)
+				//
+				// 		HotloadStream << "Kept enum " << name << "\n"
+				// 	}
+				//
+				// }
+				//
+				// en := TryParseEnum(right)
+				// assert(en != null)
+				// vr := new TypeVar(name,en.ItType)
+				// CurrentCodeSpace.Globals[name].Push(vr)
+				// CurrentCodeSpace.Types[name] = en.ItType
+				//
+				// assert(en.ItType != null)
+				//
+				// entry := ref FileEnums[name]
+				// entry.0 = en
+				// entry.1 = vr
+				// entry.2 = hash
+				// return true
 			}
 
 			return true
 
 
-			isRef := false
-			isThreadLocal := false
-			tpObj := right
-			if tpObj.GetValue() == "thread_local"
-			{
-				tpObj = tpObj.Right
-				isThreadLocal = true
-			}
-
-			if tpObj.GetValue() == "ref"
-			{
-				tpObj = tpObj.Right
-				isRef = true
-			}
-
-			value := BoxExeConstObj^
-			tp := ParseType(tpObj)
-
-			if tp == null
-			{
-				value = TryGetExeCall(tpObj)->{BoxExeConstObj^}
-				if value? is BoxArrayHolder
-				{
-					ah := value->{BoxArrayHolder^}
-					// if ah.GetArraySize() == 0
-					// {
-					// 	CurrentWork?.SetErrorMessage(typeToken.MakeError("Can not use empty array as global variable"))
-					// 	return void
-					// }
-					// if not ah.IsConst()
-					// {
-					// 	CurrentWork?.SetErrorMessage(typeToken.MakeError("Array must be made of constants"))
-					// 	return void
-					// }
-					tp = ah.GetArrayType()
-					value = ah.GetAsConst()
-				}else{
-					// if not (value? is in BoxExeConstObj)
-					// {
-					// 	CurrentWork?.SetErrorMessage(typeToken.MakeError("Global variable value must be a constant"))
-					// 	return void
-					// }
-				}
-				assert(tp != GTypeVoid)
-				if value != null
-					tp = value.GetType()
-
-			}
-
-			if tp != null
-			{
-				hash := ComputeHash(tpObj)
-
-
-				if isRef
-				{
-					tp = tp.GetPoint()
-				}
-
-				if oldData != null
-				{
-					oldVar := GlobalVar2^
-					for it, ind : oldData.GlobalVars
-					{
-						if it.ItName == name and it.GetType() == tp
-						{
-							oldVar = it
-							break
-						}
-					}
-
-					if oldVar != null
-					{
-						if oldVar.ItHash != hash
-							oldVar = null
-					}
-
-					if oldVar != null
-					{
-						oldData.UsedGlobalVars.Insert(oldVar)
-						itGlobalVars.Push(oldVar)
-						HotloadStream << "Kept var " << name << "\n" 
-						return true
-					}else {
-						HotloadStream << "Adding new global variable " << name << "\n"
-					}
-				}
-				
-
-				vr := new GlobalVar2(name,tp,isThreadLocal)
-				vr.isReference = isRef
-				vr.value = value
-				vr.ItHash = hash
-				GlobalVars2.Push(vr)
-				itGlobalVars.Push(vr)
-				CurrentCodeSpace.Globals[name].Push(vr)
-				// vr.CheckValue()
-
-				return true
-			}
+			// isRef := false
+			// isThreadLocal := false
+			// tpObj := right
+			// if tpObj.GetValue() == "thread_local"
+			// {
+			// 	tpObj = tpObj.Right
+			// 	isThreadLocal = true
+			// }
+			//
+			// if tpObj.GetValue() == "ref"
+			// {
+			// 	tpObj = tpObj.Right
+			// 	isRef = true
+			// }
+			//
+			// value := BoxExeConstObj^
+			// tp := ParseType(tpObj)
+			//
+			// if tp == null
+			// {
+			// 	value = TryGetExeCall(tpObj)->{BoxExeConstObj^}
+			// 	if value? is BoxArrayHolder
+			// 	{
+			// 		ah := value->{BoxArrayHolder^}
+			// 		// if ah.GetArraySize() == 0
+			// 		// {
+			// 		// 	CurrentWork?.SetErrorMessage(typeToken.MakeError("Can not use empty array as global variable"))
+			// 		// 	return void
+			// 		// }
+			// 		// if not ah.IsConst()
+			// 		// {
+			// 		// 	CurrentWork?.SetErrorMessage(typeToken.MakeError("Array must be made of constants"))
+			// 		// 	return void
+			// 		// }
+			// 		tp = ah.GetArrayType()
+			// 		value = ah.GetAsConst()
+			// 	}else{
+			// 		// if not (value? is in BoxExeConstObj)
+			// 		// {
+			// 		// 	CurrentWork?.SetErrorMessage(typeToken.MakeError("Global variable value must be a constant"))
+			// 		// 	return void
+			// 		// }
+			// 	}
+			// 	assert(tp != GTypeVoid)
+			// 	if value != null
+			// 		tp = value.GetType()
+			//
+			// }
+			//
+			// if tp != null
+			// {
+			// 	hash := ComputeHash(tpObj)
+			//
+			//
+			// 	if isRef
+			// 	{
+			// 		tp = tp.GetPoint()
+			// 	}
+			//
+			// 	if oldData != null
+			// 	{
+			// 		oldVar := GlobalVar2^
+			// 		for it, ind : oldData.GlobalVars
+			// 		{
+			// 			if it.ItName == name and it.GetType() == tp
+			// 			{
+			// 				oldVar = it
+			// 				break
+			// 			}
+			// 		}
+			//
+			// 		if oldVar != null
+			// 		{
+			// 			if oldVar.ItHash != hash
+			// 				oldVar = null
+			// 		}
+			//
+			// 		if oldVar != null
+			// 		{
+			// 			oldData.UsedGlobalVars.Insert(oldVar)
+			// 			itGlobalVars.Push(oldVar)
+			// 			HotloadStream << "Kept var " << name << "\n" 
+			// 			return true
+			// 		}else {
+			// 			HotloadStream << "Adding new global variable " << name << "\n"
+			// 		}
+			// 	}
+			//
+			//
+			// 	vr := new GlobalVar2(name,tp,isThreadLocal)
+			// 	vr.isReference = isRef
+			// 	vr.value = value
+			// 	vr.ItHash = hash
+			// 	GlobalVars2.Push(vr)
+			// 	itGlobalVars.Push(vr)
+			// 	CurrentCodeSpace.Globals[name].Push(vr)
+			// 	// vr.CheckValue()
+			//
+			// 	return true
+			// }
 
 			if right.GetValue() == "type"
 			{
