@@ -118,7 +118,7 @@ BoxFile := class extend BoxUnit
 			cls2 := cls->{BoxClassBody^}
 			cls2.SetName(name)
 			clsVar := new TypeVar(name,cls2)
-			CurrentCodeSpace.Types[name] = clsVar
+			ThisCodeSpace.Types[name] = clsVar
 			FileClasses.Push(cls2)
 			cls2.ClassFile = this&
 			cls2.hash = d.ComputeHash(fileData)
@@ -128,7 +128,7 @@ BoxFile := class extend BoxUnit
 			cls3 := cls->{BoxClassTemplateBody^}
 			cls3.SetName(name)
 			templateVar := new TemplateTypeVar(name,cls3)
-			CurrentCodeSpace.Types[name] = templateVar
+			ThisCodeSpace.Types[name] = templateVar
 			FileClassTemplates.Push(cls3)
 			result = cls3
 		}else{
@@ -217,7 +217,7 @@ BoxFile := class extend BoxUnit
 
 		ParsedTokens.Insert(iter?)
 		res.MemObj.SetName(res.Name)
-		CurrentCodeSpace.AddTemplate(res.Name,fnc->{BoxFuncTemplate^})
+		ThisCodeSpace.AddTemplate(res.Name,fnc->{BoxFuncTemplate^})
 
 		Functions.Push(fnc->{BoxFuncTemplateBody^})
 	}
@@ -226,23 +226,6 @@ BoxFile := class extend BoxUnit
 	{
 		CurrentFile = this&
 		CurrentScope = this&
-		foundSpace := false
-		for spc : CodeSpaces
-		{
-			for fil : spc.Files
-			{
-				if fil == this&
-				{
-					CurrentCodeSpace = spc&
-					foundSpace = true
-					break
-				}
-			}
-			if foundSpace
-				break
-		}
-		assert(foundSpace)
-
 	}
 
 

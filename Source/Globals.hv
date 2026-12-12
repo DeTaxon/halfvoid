@@ -1,5 +1,4 @@
 UnitStack := task_local List.{BoxUnit^}
-CurrentCodeSpace := task_local BoxCodeSpace^
 CurrentFile := task_local BoxFile^
 CurrentScope := task_local BoxUnit^
 CurrentFunc := task_local BoxFuncBody^
@@ -63,7 +62,6 @@ SubWork := !(!()&->void x) -> void
 StackState := class
 {
 	itFile := BoxFile^
-	itCodeSpace := BoxCodeSpace^
 	itScope := BoxUnit^
 	itFunc := BoxFuncBody^
 	itLine := BoxExeLine^
@@ -78,7 +76,6 @@ StackState := class
 	Save := !() -> void
 	{
 		itFile = CurrentFile
-		itCodeSpace = CurrentCodeSpace
 		itScope = CurrentScope
 		itFunc = CurrentFunc
 		itLine = CurrentLine
@@ -95,7 +92,6 @@ StackState := class
 	Load := !() -> void
 	{
 		CurrentFile = itFile
-		CurrentCodeSpace = itCodeSpace
 		CurrentScope = itScope
 		CurrentFunc = itFunc
 		CurrentLine = itLine

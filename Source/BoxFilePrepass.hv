@@ -136,7 +136,6 @@ BoxFileParseContext := class
 
 			CurrentFile = itFile
 			CurrentScope = itFile
-			CurrentCodeSpace = itFile.ThisCodeSpace
 
 			fnc := PFunctionParser(right)
 			assert(fnc.IsFound())
@@ -210,7 +209,6 @@ BoxFileParseContext := class
 
 			CurrentFile = itFile
 			CurrentScope = itFile
-			CurrentCodeSpace = itFile.ThisCodeSpace
 
 			hash := cls.ComputeHash(itFile.fileData)
 			if oldData != null
@@ -272,7 +270,6 @@ BoxFileParseContext := class
 				}
 			}
 
-			CurrentCodeSpace = itFile.ThisCodeSpace
 			newObj := itFile.AddClass(name,cls&)
 
 			switch newObj is
@@ -294,7 +291,6 @@ BoxFileParseContext := class
 			root := itr.Down.Right.Right
 
 			itFile := itr.Line.File
-			CurrentCodeSpace = itFile.ThisCodeSpace
 
 			hash := ComputeHash(root)
 			oldAppend := Token^
@@ -364,14 +360,13 @@ BoxFileParseContext := class
 
 			CurrentFile = itFile
 			CurrentScope = itFile
-			CurrentCodeSpace = itFile.ThisCodeSpace
 
 			res := TryParseTypedefTemplate(it)
 
 			if res != null
 			{
 				itFile.Typedefs.Push(res)
-				CurrentCodeSpace.Types[name] = res
+				itFile.ThisCodeSpace.Types[name] = res
 			}
 		}
 	}
@@ -419,15 +414,15 @@ BoxFileParseContext := class
 
 			CurrentFile = itFile
 			CurrentScope = itFile
-			CurrentCodeSpace = itFile.ThisCodeSpace
+			cs := itFile.ThisCodeSpace
 
 			right := it.Down.Right.Right
 
 			en := TryParseEnum(right)
 			assert(en != null)
 			vr := new TypeVar(name,en.ItType)
-			CurrentCodeSpace.Globals[name].Push(vr)
-			CurrentCodeSpace.Types[name] = en.ItType
+			cs.Globals[name].Push(vr)
+			cs.Types[name] = en.ItType
 
 			assert(en.ItType != null)
 
@@ -447,7 +442,7 @@ BoxFileParseContext := class
 			tpObj := it.Down.Right.Right.Right
 
 			vr := new TaskLocalVarDelayed(name,tpObj)
-			CurrentCodeSpace.Globals[name].Push(vr)
+			it.Line.File.ThisCodeSpace.Globals[name].Push(vr)
 		}
 	}
 	ApplyGlobVars := !() -> void
@@ -491,7 +486,6 @@ BoxFileParseContext := class
 
 			CurrentFile = itFile
 			CurrentScope = itFile
-			CurrentCodeSpace = itFile.ThisCodeSpace
 			
 			cmd := TryGetCommand(it)
 		}
