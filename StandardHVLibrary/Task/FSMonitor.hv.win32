@@ -4,7 +4,7 @@
 
 
 #MarkFunction("JITPass",AsyncMonitorFolderNonStop)
-AsyncMonitorFolderNonStop := !(StringView folderPath,bool recursive,!(FSObject^,FSChangeEvent)& -> void cb) -> TGCObject^
+AsyncMonitorFolderNonStop := !(int^ resID, StringView folderPath,bool recursive,!(FSObject^,FSChangeEvent)& -> void cb) -> void
 {
 
 	thisFolder := CreateFileA(".",
