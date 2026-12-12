@@ -58,6 +58,8 @@ IgnoreModules := false
 
 GenerateIL := false
 
+TestElf := false
+
 OutputFile := Str
 main := !(Vector.{char^} args) -> int
 {
@@ -223,6 +225,8 @@ main := !(Vector.{char^} args) -> int
 				SelfBuild = true
 			case "-g"
 				DebugMode = true
+			case "-elf"
+				TestElf = true
 			case "-o"
 				OutputFile = args[i+1]
 				i += 1

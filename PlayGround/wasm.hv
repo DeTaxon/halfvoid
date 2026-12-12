@@ -1,6 +1,13 @@
 
 WasmTest := !(int argc, char^^ argv) -> void
 {
-	printf("Hello world\n")
+	glfwInit()
+	// printf("Hello world\n")
+	// newId := u64
+	// pthread_create(newId&,null,Func2,null)
+	// pthread_join(newId,null)
 }
-
+// Func2 := !() -> void
+// {
+// 	printf("Func2\n")
+// }

@@ -126,7 +126,7 @@ Json := class extend JsonNode
 		})
 		if tokens.Size() == 0 or tokens[0].0 != 4 or tokens[0].1 != "{"
 			return false
-		tokens.Pop()
+		// tokens.Pop()
 		if not checkRecord(this&)
 		{
 			return false
@@ -139,6 +139,11 @@ Json := class extend JsonNode
 		
 	checkRecord := !(JsonNode^ toCheck) -> bool
 	{
+		assert(tokens[0].1 == "{")
+
+		startPtr := tokens[0].1.NonNullStr()
+
+		tokens.Pop()
 		while tokens.Size() != 0 and not (tokens[0].0 == 4 and tokens[0].1 == "}")
 		{
 			if tokens[0].0 == 4 and tokens[0].1 == ","
@@ -151,9 +156,11 @@ Json := class extend JsonNode
 			toCheck.itSub.Push(nd)
 		}
 		if tokens.Size() == 0
-		{
 			return false
-			}
+		assert(tokens[0].1 == "}")
+		endPtr := tokens[0].1.NonNullStr()
+
+		toCheck.itValue = StringSpan(startPtr,endPtr->{size_t} - startPtr->{size_t} + 1)
 		tokens.Pop()
 		return true
 	}
@@ -214,7 +221,7 @@ Json := class extend JsonNode
 					return null
 			case "{"
 				thisNode.itType = jsonTypeRecord
-				tokens.Pop()
+				// tokens.Pop()
 				if not checkRecord(thisNode)
 					return null
 			}
