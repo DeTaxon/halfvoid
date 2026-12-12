@@ -328,7 +328,7 @@ main := !(Vector.{char^} args) -> int
 
 	bump1 := StartMemBlock()
 	parseFiles := new BoxFileParseContext
-	parseFiles.Prepare(CodeFiles[^])
+	parseFiles.Prepare(null,CodeFiles[^])
 	bump1.Stop()
 
 

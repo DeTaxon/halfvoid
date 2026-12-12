@@ -13,9 +13,11 @@ BoxFileParseContext := class
 
 	itCommands := Vector.{Token^}
 
-	Prepare := !(BoxFile^ file) -> void
+	Prepare := !(Token^ tokens,BoxFile^ file) -> void
 	{
-		itr := file.fileTokens
+		itr := tokens
+		if itr == null
+			itr = file.fileTokens
 
 		if itr == null
 			return void
@@ -107,8 +109,8 @@ BoxFileParseContext := class
 		ApplyClasses(oldData)
 		ApplyFuncs(oldData)
 		ApplyTypedefs(oldData)
-		ApplyGlobVars()
-		ApplyEnums()
+		ApplyGlobVars(oldData)
+		ApplyEnums(oldData)
 	}
 
 	ApplyFuncs := !(ReloadFileOldData^ oldData) -> void
@@ -355,7 +357,32 @@ BoxFileParseContext := class
 
 			right := nameObj.Right.Right
 
+			hash := ComputeHash(right)
+
 			itFile := it.Line.File
+			if oldData != null
+			{
+				oldDef := TypedefTemplateVar^
+
+				for df : oldData.Typedefs
+				{
+					if df.Name == name
+					{
+						oldDef = df
+					}
+				}
+
+				if oldDef?.Value.ItHash != hash
+					oldDef = null
+
+				if oldDef != null
+				{
+					itFile.Typedefs.Push(oldDef)
+					oldData.UsedTypedefs.Insert(oldDef)
+					HotloadStream << "Kept old typedef " << name << "\n"
+					continue
+				}
+			}
 
 			CurrentFile = itFile
 			CurrentScope = itFile
@@ -364,52 +391,53 @@ BoxFileParseContext := class
 
 			if res != null
 			{
+				res.Value.ItHash = hash
 				itFile.Typedefs.Push(res)
 				itFile.ThisCodeSpace.Types[name] = res
 			}
 		}
 	}
-	ApplyEnums := !() -> void
+	ApplyEnums := !(ReloadFileOldData^ oldData) -> void
 	{
 
 		for it : itEnums
 		{
 			name := getName(it)
 
-			// hash := ComputeHash(right)
-			//
-			// if oldData != null
-			// {
-			// 	foundEnum := BoxEnum^
-			// 	foundVr := TypeVar^
-			//
-			// 	for it,ind : oldData.Enums
-			// 	{
-			// 		if ind != name
-			// 			continue
-			// 		if it.2 != hash
-			// 			continue
-			// 		foundEnum = it.0
-			// 		foundVr := it.1
-			//
-			// 		break
-			// 	}
-			//
-			// 	if foundEnum != null
-			// 	{
-			// 		entry := ref FileEnums[name]
-			// 		entry.0 = foundEnum
-			// 		entry.1 = foundVr
-			// 		entry.2 = hash
-			//
-			// 		oldData.UsedEnums.Insert(foundEnum)
-			//
-			// 		HotloadStream << "Kept enum " << name << "\n"
-			// 	}
-			//
-			// }
-
 			itFile := it.Line.File
+
+			hash := ComputeHash(it)
+
+			if oldData != null
+			{
+				foundEnum := BoxEnum^
+				foundVr := TypeVar^
+
+				for it,ind : oldData.Enums
+				{
+					if ind != name
+						continue
+					if it.2 != hash
+						continue
+					foundEnum = it.0
+					foundVr := it.1
+
+					break
+				}
+
+				if foundEnum != null
+				{
+					entry := ref itFile.FileEnums[name]
+					entry.0 = foundEnum
+					entry.1 = foundVr
+					entry.2 = hash
+
+					oldData.UsedEnums.Insert(foundEnum)
+
+					HotloadStream << "Kept enum " << name << "\n"
+				}
+
+			}
 
 			CurrentFile = itFile
 			CurrentScope = itFile
@@ -428,7 +456,7 @@ BoxFileParseContext := class
 			entry := ref itFile.FileEnums[name]
 			entry.0 = en
 			entry.1 = vr
-			// entry.2 = hash
+			entry.2 = hash
 		}
 
 	}
@@ -444,7 +472,7 @@ BoxFileParseContext := class
 			it.Line.File.ThisCodeSpace.Globals[name].Push(vr)
 		}
 	}
-	ApplyGlobVars := !() -> void
+	ApplyGlobVars := !(ReloadFileOldData^ oldData) -> void
 	{
 		for it : itGlobVars
 		{
@@ -468,10 +496,42 @@ BoxFileParseContext := class
 			}
 
 			file := it.Line.File
+			hash := ComputeHash(tpObj)
+
+			if oldData != null
+			{
+				tp := ParseType(tpObj)
+				assert(tp != null) //TODO emit error on incorrect type?
+				oldVar := GlobalVar2^
+				for it, ind : oldData.GlobalVars
+				{
+					if it.ItName == name and it.GetType() == tp
+					{
+						oldVar = it
+						break
+					}
+				}
+
+				if oldVar != null
+				{
+					if oldVar.ItHash != hash
+						oldVar = null
+				}
+
+				if oldVar != null
+				{
+					oldData.UsedGlobalVars.Insert(oldVar)
+					file.itGlobalVars.Push(oldVar)
+					HotloadStream << "Kept var " << name << "\n" 
+					continue
+				}else {
+					HotloadStream << "Adding new global variable " << name << "\n"
+				}
+			}
 
 			vr := new GlobalVar2(name,tpObj,isRef,isThreadLocal)
 			// vr.value = value
-			// vr.ItHash = hash
+			vr.ItHash = hash
 			GlobalVars2.Push(vr)
 			file.itGlobalVars.Push(vr)
 			file.ThisCodeSpace.Globals[name].Push(vr)

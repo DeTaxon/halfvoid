@@ -62,8 +62,10 @@ AppendClass BoxFile
 			return x.itFile == c
 		})
 
-		ParseAppends2(oldData&)
-		ParseBlock(oldData&,fileTokens)
+		nc := BoxFileParseContext
+		nc.Prepare(fileTokens,this&)
+
+		nc.Apply(oldData&)
 
 		//TODO deleted classtemplates,typedefs
 		// ParseTypedefs(oldData&)
