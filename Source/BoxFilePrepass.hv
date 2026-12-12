@@ -134,7 +134,6 @@ BoxFileParseContext := class
 
 			itFile := it.Line.File
 
-			CurrentFile = itFile
 			CurrentScope = itFile
 
 			fnc := PFunctionParser(right)

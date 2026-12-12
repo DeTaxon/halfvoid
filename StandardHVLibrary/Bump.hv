@@ -1,0 +1,20 @@
+
+StartMemBlock:= !() -> bumpData
+{
+	result.oldAlloc = SwapAllocator(result.alloc&)
+}
+
+bumpData := class
+{
+	alloc := AllocateOnly
+	oldAlloc := IAllocator^
+
+	Stop := !() -> void
+	{
+		SetAllocator(oldAlloc)
+	}
+	Destroy := !() -> void
+	{
+		alloc.Destroy()
+	}
+}

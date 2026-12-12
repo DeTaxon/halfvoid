@@ -326,9 +326,11 @@ main := !(Vector.{char^} args) -> int
 
 	CodeFiles[^].LoadFiles()
 
+	bump1 := StartMemBlock()
 	parseFiles := new BoxFileParseContext
-
 	parseFiles.Prepare(CodeFiles[^])
+	bump1.Stop()
+
 
 	// CodeFiles[^].ParseAppends2()
 	parseFiles.Apply(null)
@@ -338,6 +340,7 @@ main := !(Vector.{char^} args) -> int
 	InitInternals()
 
 	parseFiles.ApplyCommands()
+
 	// CodeFiles[^].StartParseFile()
 	CodeFiles[^].loaded.Emit()
 
@@ -362,6 +365,7 @@ main := !(Vector.{char^} args) -> int
 	GParsedAllFiles.Emit()
 
 	parseFiles.ApplyTaskLocals()
+	bump1.Destroy()
 
 	if NonStopBuild
 	{
