@@ -398,6 +398,11 @@ CollectFunctionsCtx := class
 			ms2 := msCall->{BoxFuncCall^}.callObj
 			checkFunction(ms2)
 		}
+
+		if EmulateTLS
+		{
+			preUsedClasses.Insert(TLSType)
+		}
 			
 	}
 }

@@ -2,7 +2,7 @@
 
 EmulateTLS := false
 TLSSize := int
-TLSType := Type^
+TLSType := BoxClass^
 
 TLSStep := !() -> void
 {
@@ -25,6 +25,8 @@ TLSStep := !() -> void
 		return void
 
 	tlsTuple := GetTuple(tlsTypes)
+
+	TLSType = tlsTuple
 
 	TLSSize = tlsTuple.GetSize()
 
