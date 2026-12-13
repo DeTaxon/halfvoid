@@ -89,9 +89,10 @@ show_bm := !() -> void
 
 		im.DrawStart(x,y,cmds&)
 
+		ShowCode(im,fps)
+
 		// im.DrawText(vec2f(44,44),"Test this",chars)
-		im.DrawFloat(vec2f(0,0),fps)
-		im.DrawCentfEdit(vec2f(100,100),testCentf&)
+		// im.DrawCentfEdit(vec2f(100,100),testCentf&)
 		// im.DrawNodes()
 		// if im.Button(vec2f(100,100),vec2f(200,100),"Hi")
 		// {
@@ -123,6 +124,9 @@ show_bm := !() -> void
 
 	// win.RunVulkan()
 }
-
+ShowCode := !(ImContext im, float fps) -> void
+{
+	im.DrawFloat(vec2f(0,0),fps)
+}
 // testHatch := THatch
 
