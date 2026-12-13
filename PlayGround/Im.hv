@@ -126,7 +126,7 @@ show_bm := !() -> void
 }
 ShowCode := !(ImContext im, float fps) -> void
 {
-	im.DrawFloat(vec2f(0,0),fps)
+	im.DrawFloat(vec2f(20,20),fps)
 }
 // testHatch := THatch
 

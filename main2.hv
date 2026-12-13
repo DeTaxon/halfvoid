@@ -13,6 +13,8 @@ RunFunc := !() -> void
 	// ClosureTest()
 }
 
+//TODO bug  "halfvoid -C0 Playground Playground/Im.hv" do something with duplicate files in input, breaks hotload
+
 //TODO NO EXPLICIT CONVETION ENUM TO INT
 
 //TODO Generator can work with hotload, WHICH IS REALLY SUCKS, need complete rework on how lambda and generators work
