@@ -33,6 +33,13 @@ show_bm := !() -> void
 	fpsCount := 0
 	fpsTime := GetSteadyTime()
 
+
+	testOption := Str
+	testOption = "Idiot"
+	A1 := "Option1"
+	A2 := "Opinion"
+	A3 := "Bread"
+
 	testCentf := centf()
 	testCentf.pos.y = -16
 
@@ -90,6 +97,16 @@ show_bm := !() -> void
 		im.DrawStart(x,y,cmds&)
 
 		ShowCode(im,fps)
+
+		op := im.DrawOptionBox(vec2f(100,100),testOption)
+		if op.DrawOptions
+		{
+			op.Draw(A1)
+			op.Draw(A2)
+			op.Draw(A3)
+		}
+		if op.OptionChanged
+			testOption = op.SelectedOption
 
 		// im.DrawText(vec2f(44,44),"Test this",chars)
 		// im.DrawCentfEdit(vec2f(100,100),testCentf&)
