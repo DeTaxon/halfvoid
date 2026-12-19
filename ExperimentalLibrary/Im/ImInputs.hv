@@ -35,4 +35,17 @@ AppendClass ImContext
 		deltaMouseWheel = MouseWheel - oldMouseWheel
 		oldMouseWheel = MouseWheel
 	}
+
+	mousePressIn := !(vec2f pos, vec2f size) -> bool
+	{
+		if not mousePressed
+			return false
+
+		if mousePos.x < pos.x or mousePos.y < pos.y
+			return false
+		end := pos + size
+		if mousePos.x > end.x or mousePos.y > end.y
+			return false
+		return true
+	}
 }

@@ -1,0 +1,53 @@
+AppendClass ImContext
+{
+	DrawOptionBox := !(vec2f pos,Str text) -> DrawOptionsRes
+	{
+		if text == null
+			return void
+
+
+		if selectedObject == text->AsString
+		{
+			DrawTextEdit(pos,textEdit,text->AsString)
+
+			result.base = this&
+			result.DrawOptions = true
+			result.posData = pos
+		}else{
+			sz := DrawText(pos,text.NonNullStr())
+
+			if mousePressIn(pos,sz)
+			{
+				selectedObject = text->AsString
+				assert(text.Size() < textEdit.Size()) // TODO? more mem?
+				memcpy(textEdit[0]&,text.NonNullStr(),text.Size())
+			}else {
+				if selectedObject == text->AsString
+					selectedObject = null
+			}
+		}
+	}
+}
+
+DrawOptionsRes := class
+{
+	OptionChanged := bool
+	SelectedOption := Str
+	DrawOptions := bool
+
+	posData := vec2f
+	base := ImContext^
+	
+	Draw := !(Str value) -> void
+	{
+		posData += vec2f(0,22.0) // TODO get font width
+		si := base.DrawText(posData,value.NonNullStr())
+
+		if base.mousePressIn(posData,si)
+		{
+			SelectedOption = value
+			OptionChanged = true
+		}
+
+	}
+}

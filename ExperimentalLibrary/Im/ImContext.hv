@@ -35,6 +35,7 @@ ImContext := class
 	textEditPosition := int
 	capturedPos := vec2f
 	numberEdit := char[64]
+	textEdit := char[2048]
 
 	Init := !(VulkanDefaultInstance^ inst,VKResourceManager^ resMngr) -> void
 	{
