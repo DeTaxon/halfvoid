@@ -14,17 +14,6 @@ AppendClass ImContext
 			result = true
 		}
 	}
-	overlayButton := !(vec2f pos,vec2f size, Str text, void^ key = null) -> bool
-	{
-		if key == null
-			key = text->AsString
-
-		if Button(pos,size,text)
-		{
-			overlay1 = not overlay1
-		}
-		result = overlay1
-	}
 }
 
 gColor := 0.0

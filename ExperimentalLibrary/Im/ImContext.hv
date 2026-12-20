@@ -39,6 +39,7 @@ ImContext := class
 
 	//TODO fix it
 	overlay1 := bool
+	layoutTarget := void^
 
 	Init := !(VulkanDefaultInstance^ inst,VKResourceManager^ resMngr) -> void
 	{

@@ -34,7 +34,20 @@ AppendClass ImContext
 
 	DrawCentfEditButton := !(vec2f pos,centf^ toEdit) -> void
 	{
-		if overlayButton(pos,vec2f(95,25),"PosEdit",toEdit)
+
+		if Button(pos,vec2f(95,25),"PosEdit") {
+			overlay1 = not overlay1
+
+			if overlay1 
+			{
+				layoutTarget = toEdit
+			}else{
+				layoutTarget = null
+			}
+
+		}
+
+		if layoutTarget == toEdit
 		{
 			DrawCentfEdit(pos + vec2f(95,0),toEdit)
 		}
