@@ -31,4 +31,12 @@ AppendClass ImContext
 		for i,j : 4..7
 			DrawFloatEdit(p+vec2f(120*j,25),toEdit->{float^}[i]&)
 	}
+
+	DrawCentfEditButton := !(vec2f pos,centf^ toEdit) -> void
+	{
+		if overlayButton(pos,vec2f(95,25),"PosEdit",toEdit)
+		{
+			DrawCentfEdit(pos + vec2f(95,0),toEdit)
+		}
+	}
 }

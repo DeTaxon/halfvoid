@@ -37,6 +37,9 @@ ImContext := class
 	numberEdit := char[64]
 	textEdit := char[2048]
 
+	//TODO fix it
+	overlay1 := bool
+
 	Init := !(VulkanDefaultInstance^ inst,VKResourceManager^ resMngr) -> void
 	{
 		vk = inst

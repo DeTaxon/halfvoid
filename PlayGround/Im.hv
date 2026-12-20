@@ -108,6 +108,8 @@ show_bm := !() -> void
 		if op.OptionChanged
 			testOption = op.SelectedOption
 
+		im.DrawCentfEditButton(vec2f(200,100),testCentf&)
+
 		// im.DrawText(vec2f(44,44),"Test this",chars)
 		// im.DrawCentfEdit(vec2f(100,100),testCentf&)
 		// im.DrawNodes()
