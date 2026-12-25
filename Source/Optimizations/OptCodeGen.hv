@@ -58,13 +58,13 @@ OptCodeGenLLVM := !(LLVMWriteContext^ ctx) -> void
 	//tst2 := CodeCheckCtx.GetMCFunc(tst->{BoxFuncBody^})
 	//tst2.Print()
 
-	printf("end\n")
-
-	FinilizeCache()
+	// printf("end\n")
+	//
+	// FinilizeCache()
 
 	if #Var("HVBenchmark")
 		show_bm()
-	exit(0)
+	// exit(0)
 }
 
 

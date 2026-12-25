@@ -477,8 +477,6 @@ main := !(Vector.{char^} args) -> int
 	//	printf("usage %i = %i\n",i,it)
 	//}
 
-	outFile.Close()
-
 	FinilizeCache()
 
 	//for spc : CodeSpaces
@@ -502,20 +500,20 @@ main := !(Vector.{char^} args) -> int
 	//	}
 	//}
 	
-
-	if CompileSettings?.OutputFilePath.IsSet()
-	{
-		assert(CompileSettings.BytecodeFilePath.IsSet())
-
-		setPath := CompileSettings.OutputFilePath.Get()
-
-		echo := TEchoStream
-
-		echo << "clang " << CompileSettings.BytecodeFilePath.Get() << " -o " << CompileSettings.OutputFilePath.Get()
-		echo << " -g -lm"
-
-		system(echo.GetStr().Str())
-	}
+	//
+	// if CompileSettings?.OutputFilePath.IsSet()
+	// {
+	// 	assert(CompileSettings.BytecodeFilePath.IsSet())
+	//
+	// 	setPath := CompileSettings.OutputFilePath.Get()
+	//
+	// 	echo := TEchoStream
+	//
+	// 	echo << "clang " << CompileSettings.BytecodeFilePath.Get() << " -o " << CompileSettings.OutputFilePath.Get()
+	// 	echo << " -g -lm"
+	//
+	// 	system(echo.GetStr().Str())
+	// }
 
 	exit(0)
 	return 0
