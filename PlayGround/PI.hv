@@ -9,7 +9,7 @@ main := !(Vector.{char^} args) -> void
 
 ComputePiTest := !() -> void
 {
-	nums := 100*3
+	nums := 400*3
 
 	values := new int[nums]
 	res := new char[nums]

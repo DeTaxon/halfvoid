@@ -201,6 +201,8 @@ wasm:
 	emcc /tmp/wasm.ll -pthread  -sUSE_GLFW=3 -o wasm.html
 elf:
 	$(TimeF) $(gdb_tui) ./halfvoid  -entry ElfTestMain -g -C0 StandardHVLibrary -C0 ExperimentalLibrary  main2.hv -o /tmp/elf.ll
+pi:
+	$(TimeF) $(gdb_tui) time ./halfvoid  -run ComputePiTest -g -C0 StandardHVLibrary -C0 ExperimentalLibrary  PlayGround/PI.hv -o /tmp/elf.ll
 	
 clean: 
 	rm -f out.ll WinObj.o a.exe a.out 
