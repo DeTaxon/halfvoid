@@ -46,6 +46,10 @@ RunFunc := !() -> void
 //TODO x := field 10  non types not working
 //TODO Module Vulkan uses Normal Class and usese new API
 
+ElfTestMain := !() -> void
+{
+
+}
 
 makeSpirv := !() -> void
 {

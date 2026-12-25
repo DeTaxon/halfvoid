@@ -197,8 +197,10 @@ im:
 	$(TimeF) $(gdb_tui) ./halfvoid  -nonstop -run show_bm -g -C0 StandardHVLibrary -C0 ExperimentalLibrary  PlayGround/Im.hv  --vk vk.xml
 
 wasm:
-	$(TimeF) $(gdb_tui) ./halfvoid  -entry WasmTest -g -C0 StandardHVLibrary -C0 ExperimentalLibrary -C0 PlayGround PlayGround/wasm.hv -o /tmp/wasm.ll
+	$(TimeF) $(gdb_tui) ./halfvoid  -entry WasmTest -g -C0 StandardHVLibrary -C0 ExperimentalLibrary PlayGround/wasm.hv -o /tmp/wasm.ll
 	emcc /tmp/wasm.ll -pthread  -sUSE_GLFW=3 -o wasm.html
+elf:
+	$(TimeF) $(gdb_tui) ./halfvoid  -entry ElfTestMain -g -C0 StandardHVLibrary -C0 ExperimentalLibrary  main2.hv -o /tmp/elf.ll
 	
 clean: 
 	rm -f out.ll WinObj.o a.exe a.out 
