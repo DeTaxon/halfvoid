@@ -1,0 +1,26 @@
+
+
+jsHello := !() -> void
+{
+	printf("Hello World\n")
+}
+
+main := !(char^[] args) -> void
+{
+	fnc := HV.FindFunction("jsHello")
+	
+	all := HV.GetFunctionAndHisFriends(fnc)
+
+	for it : all.Functions
+	{
+		bytecode := HV.GetSSAFunc(it)
+	}
+	
+	out := TFile("/tmp/tst.js","w")
+
+	out << """
+console.log("Hello world")
+	"""
+
+	out.Close()
+}
