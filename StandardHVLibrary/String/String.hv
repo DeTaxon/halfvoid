@@ -2,6 +2,8 @@ String := class extend StringView
 {
 	charPtr := char^
 	itSize := int
+	deletable := bool
+	ownsPtr := bool
 
 	this := !(char^ inp) -> void
 	{
@@ -126,5 +128,22 @@ MakeStr := !(char^ ptr, int size = 1000000) -> Str // TODO replace with -1
 		return ""
 	if size == 1000000
 		size = strlen(ptr)
-	result->AsString = new String(ptr,size)
+	r := new String(ptr,size)
+	r.ownsPtr = true
+	r.deletable = true
+	result->AsString = r
+}
+
+MakeStrSpan := !(char^ ptr, int size = 1000000) -> Str // TODO replace with -1
+{
+	if ptr == null
+		return ""
+	if size == 1000000
+		size = strlen(ptr)
+	r := new String
+	r.charPtr = ptr
+	r.itSize = size
+	r.ownsPtr = true
+	r.deletable = true
+	result->AsString = r
 }

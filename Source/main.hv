@@ -291,7 +291,7 @@ main := !(Vector.{char^} args) -> int
 	#ForceVirtualFunctions("Type")
 	#ForceVirtualFunctions("BoxClass")
 
-	GetFuncMangle(StringSpan("main"))
+	GetFuncMangle("main")
 
 	loadLex2(#File("Priority2.pr"),PriorityData&)
 	loadLex2(#File("LexHVFileRoot2.pr"),LexHVFileRoot&)
