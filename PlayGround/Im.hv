@@ -40,6 +40,8 @@ show_bm := !() -> void
 	A2 := "Opinion"
 	A3 := "Bread"
 
+	textTest = "Hello"
+
 	testCentf := centf()
 	testCentf.pos.y = -16
 
@@ -98,15 +100,15 @@ show_bm := !() -> void
 
 		ShowCode(im,fps)
 
-		op := im.DrawOptionBox(vec2f(100,100),testOption)
-		if op.DrawOptions
-		{
-			op.Draw(A1)
-			op.Draw(A2)
-			op.Draw(A3)
-		}
-		if op.OptionChanged
-			testOption = op.SelectedOption
+		// op := im.DrawOptionBox(vec2f(100,100),testOption)
+		// if op.DrawOptions
+		// {
+		// 	op.Draw(A1)
+		// 	op.Draw(A2)
+		// 	op.Draw(A3)
+		// }
+		// if op.OptionChanged
+		// 	testOption = op.SelectedOption
 
 		im.DrawCentfEditButton(vec2f(200,100),testCentf&)
 
@@ -146,6 +148,10 @@ show_bm := !() -> void
 ShowCode := !(ImContext im, float fps) -> void
 {
 	im.DrawFloat(vec2f(20,20),fps)
+
+	im.DrawTextEditStr(vec2f(100,100),textTest)
 }
+
+textTest := Str
 // testHatch := THatch
 

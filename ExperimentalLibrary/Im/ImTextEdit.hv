@@ -1,5 +1,30 @@
 AppendClass ImContext
 {
+	DrawTextEditStr := !(vec2f pos, Str& text, void^ key = null) -> void
+	{
+		if key == null
+			key = text&
+
+		if selectedObject == key
+		{
+			if DrawTextEdit(pos,textEdit,key) == "quit"
+			{
+				// TODO memory leak
+				// delete text
+				text = MakeStr(textEdit)
+			}
+		}else{
+			sz := DrawText(pos,text.NonNullStr(),key)
+
+			if mousePressIn(pos,sz)
+			{
+				s := text.Size()
+				memcpy(textEdit&,text.NonNullStr(),s)
+				textEdit[s] = 0
+				selectedObject = key
+			}
+		}
+	}
 	DrawTextEdit := !(vec2f pos, char[] text, void^ key = null) -> ImEditState
 	{
 		if key == null
