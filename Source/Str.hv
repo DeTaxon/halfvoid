@@ -11,9 +11,20 @@ CreateStrType := !() -> void
 	GTypeStringP = GTypeStrBase.GetPoint()
 
 	GTypeStr = new TypeStr(GTypeStrBase)
-	CodeSpaces[-1].Types[StringSpan("Str")] = GTypeStr
+
+	spc := ref CodeSpaces[-1]
+	spc.Types["Str"] = GTypeStr
 
 	ExchangeList.Push(new ExchangeStrToStringPointerClass)
+
+	fncT1 := GetFuncType(![GTypeStr,GTypeVoidP],GTypeBool)
+	fncT2 := GetFuncType(![GTypeVoidP,GTypeStr],GTypeBool)
+
+	for fType : ![fncT1,fncT2]
+	{
+		spc.Functions["=="].Push(new BuiltInIntBase(fType,"icmp eq") )
+		spc.Functions["!="].Push(new BuiltInIntBase(fType,"icmp ne") )
+	}
 }
 
 TypeStr := class extend TypePointLike

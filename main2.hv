@@ -1,6 +1,7 @@
 main := !(Vector.{char^} args) -> int
 {
-	RunFunc()
+	// RunFunc()
+	StrTest()
 }
 
 RunFunc := !() -> void
@@ -11,6 +12,23 @@ RunFunc := !() -> void
 	// FlacTest()
 	// OpusTest()
 	// ClosureTest()
+}
+
+StrTest := !() -> void
+{
+	Tst := Str
+
+	Tst = null
+
+	obj := void^
+
+	if Tst == obj
+		printf("yep\n")
+
+	Tst = ""
+	if Tst == obj
+		printf("yep\n")
+		
 }
 
 //TODO bug  "halfvoid -C0 Playground Playground/Im.hv" do something with duplicate files in input, breaks hotload
