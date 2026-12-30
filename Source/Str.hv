@@ -27,6 +27,39 @@ CreateStrType := !() -> void
 	}
 }
 
+AddStrExchanges := !() -> void
+	#Mark("ExchangeUnit")
+{
+	ExchangeList.Push(new ExchangeConstCharToStr)
+}
+ExchangeConstCharToStr := class extends ExchangeUnit
+{
+	GetExchangeScore := virtual !(BoxExeObj^ obj,Type^ newType,bool expectResultRef) -> int
+	{
+		if newType != GTypeStr
+			return CmpNoExchange
+		if obj is not BoxExeString
+			return CmpNoExchange
+		return 0
+	}
+	CreateExchange := virtual !(BoxExeObj^ obj,Type^ expType, bool expectResultRef) -> BoxExeObj^
+	{
+		vl := obj->{BoxExeString^}
+		gl := GlobalVar2^
+
+		if StrVars.Value.ContainSome(vl.Value)
+			gl = StrVars.Value.GetOne(vl.Value)
+
+		if gl == null
+		{
+			gl = CreateGlobalVar("",GTypeStrBase,false)
+			StrVars.Add(gl,vl.Value)
+		}
+
+		return new UnrefFuncCall(gl.CreateCall())
+	}
+}
+
 TypeStr := class extend TypePointLike
 {
 	this := !(Type^ nBase) -> void

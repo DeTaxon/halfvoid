@@ -361,6 +361,9 @@ CollectFunctionsCtx := class
 				glb := checkGlobals.Pop()
 				checkConstant(glb.value?)
 				WriteGlobals.Push(glb)
+
+				if StrVars.Key.ContainSome(glb)
+					UsedStrings.Insert(GetExeString(StrVars.Key.GetOne(glb)))
 			}
 		}
 
@@ -432,9 +435,9 @@ GlobTryPrintConst := !(GlobalVar2^ var,Stream strm) -> bool
 	if tp == null
 		return false
 
-	return GlobTryPrintConst2(tp,GlobsMem.GetGlobalVarMem(var),strm)
+	return GlobTryPrintConst2(tp,GlobsMem.GetGlobalVarMem(var),strm,var)
 }
-GlobTryPrintConst2 := !(Type^ varType,void^ varPtr,Stream strm) -> bool
+GlobTryPrintConst2 := !(Type^ varType,void^ varPtr,Stream strm,GlobalVar2^ var) -> bool
 {
 	ctx := LLVMWriteContext
 	ctx.writeStream = strm&
@@ -454,7 +457,7 @@ GlobTryPrintConst2 := !(Type^ varType,void^ varPtr,Stream strm) -> bool
 
 			if i != 0
 				strm << ","
-			if not GlobTryPrintConst2(varType.Base,subPtr,strm)
+			if not GlobTryPrintConst2(varType.Base,subPtr,strm,var)
 				return false
 		}
 
@@ -480,9 +483,19 @@ GlobTryPrintConst2 := !(Type^ varType,void^ varPtr,Stream strm) -> bool
 		strm <<  ","
 		strm << "i32 " << 9999 << ","
 		strm << "i8* "
-		GetExeString(stPtr.GetString()).PrintConst(ctx&)
+
+		if StrVars.Key.ContainSome(var)
+		{
+			v := StrVars.Key.GetOne(var)
+
+			GetExeString(v).PrintConst(ctx&)
+		}else{
+			GetExeString(stPtr.GetString()).PrintConst(ctx&)
+		}
 		strm << ","
-		strm << "i32 " << stPtr.itSize
+		strm << "i32 " << stPtr.itSize << ","
+		strm << "i1 " << 0 << ","
+		strm << "i1 " << 0
 		strm << "}"
 		return true
 	}

@@ -25,9 +25,11 @@ StrTest := !() -> void
 	if Tst == obj
 		printf("yep\n")
 
-	Tst = ""
+	Tst = "TestString123"
 	if Tst == obj
 		printf("yep\n")
+
+	printf("Value %s\n",Tst)
 		
 }
 

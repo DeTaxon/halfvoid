@@ -37,6 +37,8 @@ GDebugLineCallId := task_local int
 
 GlobalVars2 := List.{GlobalVar2^}
 
+StrVars := HVTable2.{GlobalVar2^,Str}
+
 VirtualTables := HVTable2.{BoxClass^,GlobalVar2^}
 
 GCompileThread := TaskWorker^
