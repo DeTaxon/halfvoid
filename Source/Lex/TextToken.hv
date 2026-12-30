@@ -217,7 +217,7 @@ TokenSuffix := class extend Token
 	{
 		Value = val
 	}
-	GetValue := virtual !() -> ref StringSpan
+	GetValue := virtual !() -> StringSpan
 	{
 		return StringSpan("~s")
 	}
