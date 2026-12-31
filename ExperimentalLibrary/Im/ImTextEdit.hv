@@ -9,8 +9,7 @@ AppendClass ImContext
 		{
 			if DrawTextEdit(pos,textEdit,key) == "quit"
 			{
-				// TODO memory leak
-				// delete text
+				delete text
 				text = MakeStr(textEdit)
 			}
 		}else{
@@ -18,6 +17,8 @@ AppendClass ImContext
 
 			if mousePressIn(pos,sz)
 			{
+				textEditPosition = findPosInText(text,mousePos.x - pos.x)
+
 				s := text.Size()
 				memcpy(textEdit&,text.NonNullStr(),s)
 				textEdit[s] = 0
@@ -100,8 +101,29 @@ AppendClass ImContext
 				and mousePos.y >= pos.y and mousePos.y <= posEnd.y
 			{
 				selectedObject = key
-				textEditPosition = 0
+				textEditPosition = findPosInText(TempStrSpan(text),mousePos.x - pos.x)
 			}
+		}
+	}
+
+	findPosInText := !(Str val, float offset) -> int
+	{
+		if val == null
+			return 0
+
+		off := 0.0
+
+		for i : val.Size()
+		{
+			c := val[i]
+			if c == 0
+				return void
+
+			off += getCharWidth(c)
+			if off > offset
+				return void
+
+			result += 1
 		}
 	}
 }

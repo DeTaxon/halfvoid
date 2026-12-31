@@ -147,3 +147,11 @@ MakeStrSpan := !(char^ ptr, int size = 1000000) -> Str // TODO replace with -1
 	r.deletable = true
 	result->AsString = r
 }
+TempStrSpan := !(char[] ptr,String tempStr = #Var) -> Str // TODO replace with -1
+{
+	r := tempStr&
+	r->VTable = String->VTable
+	r.charPtr = ptr.GetPointer()
+	r.itSize = ptr.Size()
+	result->AsString = tempStr&
+}
