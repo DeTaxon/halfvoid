@@ -86,8 +86,14 @@ ifeq ($(trace),yes)
 	TRACEFlag := -var HVBenchmark
 endif
 
+ifeq ($(memlock),yes)
+	memlockflag := systemd-run --user --scope -p MemoryMax=2000M -p MemorySwapMax=2000M
+endif
+
 
 flags := $(NoScary) $(trc) $(trcm) $(Exper) $(opt_mode) $(Test) $(GCFlag) $(emtls) $(cpuflag) $(FastFlag) $(TRACEFlag)
+
+prefix := $(memlockflag)
 
 MainTarget: test
 
@@ -155,7 +161,7 @@ halfvoid.exe:
 	$(TimeF) $(gdb_tui) ./halfvoid $(flags) -emulate-tls -win32 -g -C0  StandardHVLibrary/ -C1 Source/ -o out.ll
 	clang -g  --target=x86_64-w64-mingw32-gnu -gdwarf-4 out.ll -lm -ldl -o halfvoid.exe
 cycle:
-	$(TimeF) $(gdb_tui) $(vgrind) $(mass_if) $(hg)  $(cg) ./halfvoid $(flags) -self-build -g -C0 StandardHVLibrary/ -C1 Source/ -o $(TempFile) $(CacheFlags)
+	$(TimeF) $(gdb_tui) $(vgrind) $(mass_if) $(hg)  $(cg) $(prefix) ./halfvoid $(flags) -self-build -g -C0 StandardHVLibrary/ -C1 Source/ -o $(TempFile) $(CacheFlags)
 	clang -g -gdwarf-4 $(TempFile) -lm -ldl -o halfvoid
 cycle_release:
 	$(TimeF) $(gdb_tui)  $(vgrind) $(hg)  $(cg) ./halfvoid  $(flags) -self-build -C0 StandardHVLibrary/ -C1 Source/ -o $(TempFile) $(CacheFlags)

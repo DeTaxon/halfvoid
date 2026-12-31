@@ -224,6 +224,7 @@ CollectFunctionsCtx := class
 		}
 		if varType == GTypeStrBase
 		{
+			assert(varPtr != null)
 			stPtr := varPtr->{String^}.GetString()
 			UsedStrings.Insert(GetExeString(stPtr))
 			return void

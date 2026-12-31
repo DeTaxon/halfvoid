@@ -212,6 +212,8 @@ GlobsMemType := class
 		}else if StrVars.Key.ContainSome(vr) {
 			vl := StrVars.Key.GetOne(vr)
 			toWr := result->{String^}
+			toWr.RefValue = 999
+			toWr->VTable = String->VTable
 			toWr.charPtr = vl.charPtr
 			toWr.itSize = vl.itSize
 		}else if vr.value != null

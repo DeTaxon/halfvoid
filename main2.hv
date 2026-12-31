@@ -30,7 +30,7 @@ StrTest := !() -> void
 	if Tst == obj
 		printf("yep\n")
 
-	printf("Value %p\n",Tst.charPtr)
+	printf("Value %s\n",Tst)
 		
 }
 
