@@ -219,3 +219,13 @@ ToString := !(double this) -> Str
 		return -1
 	return 1
 }
+
+internalDeleteStr := !(Str st,IAllocator^ allc) -> void
+{
+	if st == null
+		return void
+	if st.ownsPtr
+		hv_free(st.charPtr,allc)
+	if st.deletable
+		hv_free(st->AsString,allc)
+}

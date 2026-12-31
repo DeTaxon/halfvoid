@@ -31,6 +31,8 @@ StrTest := !() -> void
 		printf("yep\n")
 
 	printf("Value %s\n",Tst)
+
+	delete Tst
 		
 }
 

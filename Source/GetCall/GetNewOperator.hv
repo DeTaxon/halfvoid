@@ -144,6 +144,11 @@ TryGetNewDeleteOperator := !(Token^ itm) -> BoxExeObj^
 		if dwn == null
 			return null
 
+		if dwn.GetType() == GTypeStr
+		{
+			return CreateFuncCall("internalDeleteStr",![dwn,allocObj])
+		}
+
 		if dwn.GetType() is TypeDynamicArray
 		{
 			return CreateFuncCall("internalDArrayDeleteMem",![allocObj,dwn])

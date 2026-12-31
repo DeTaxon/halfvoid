@@ -58,11 +58,15 @@ SetAllocator := !(IAllocator^ alc) -> void
 	CurrentAllocator = alc
 }
 
-hv_malloc := !(int size) -> void^
+hv_malloc := !(int size,IAllocator^ alloc = null) -> void^
 {
-	return GetAllocator().AllocMem(size)
+	if alloc == null
+		alloc = GetAllocator()
+	return alloc.AllocMem(size)
 }
-hv_free := !(void^ ptr) -> void
+hv_free := !(void^ ptr,IAllocator^ alloc = null) -> void
 {
-	return GetAllocator().FreeMem(ptr)
+	if alloc == null
+		alloc = GetAllocator()
+	return alloc.FreeMem(ptr)
 }
