@@ -482,7 +482,7 @@ GlobTryPrintConst2 := !(Type^ varType,void^ varPtr,Stream strm,GlobalVar2^ var) 
 		strm << "* "
 		stClass.VTableValue.PrintOutputName(ctx&)
 		strm <<  ","
-		strm << "i32 " << 9999 << ","
+		// strm << "i32 " << 9999 << ","
 		strm << "i8* "
 
 		if StrVars.Key.ContainSome(var)

@@ -1,4 +1,4 @@
-StringView := class extend TGCObject
+StringView := class
 {
 	Size := virtual !() -> int {}
 	GetString := virtual !() -> String^ {}
