@@ -12,6 +12,7 @@ RunFunc := !() -> void
 	// FlacTest()
 	// OpusTest()
 	// ClosureTest()
+	StrTest()
 }
 
 StrTest := !() -> void
@@ -29,7 +30,7 @@ StrTest := !() -> void
 	if Tst == obj
 		printf("yep\n")
 
-	printf("Value %s\n",Tst)
+	printf("Value %p\n",Tst.charPtr)
 		
 }
 

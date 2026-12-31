@@ -464,7 +464,7 @@ MCInterpFunction := !(MCInterpContext^ iCntx,MCFunction^ interpFunc, MCInterpFun
 
 			spc := s64
 
-			if IsInt(objTyp) or objTyp is TypeEnum or objTyp is in TypePoint
+			if IsInt(objTyp) or objTyp is TypeEnum or objTyp is in TypePoint or objTyp == GTypeStr // GTypeStr compares to void pointer
 			{
 				v1 := thisFrame.LoadS64(thisLine.var2)
 				v2 := thisFrame.LoadS64(thisLine.var4)

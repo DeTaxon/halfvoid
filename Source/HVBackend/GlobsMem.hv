@@ -209,6 +209,11 @@ GlobsMemType := class
 					GInterpCntx.vtableFunctions.Add(asFnc.Value->{BoxFuncBody^},fncPointer)
 				}
 			}
+		}else if StrVars.Key.ContainSome(vr) {
+			vl := StrVars.Key.GetOne(vr)
+			toWr := result->{String^}
+			toWr.charPtr = vl.charPtr
+			toWr.itSize = vl.itSize
 		}else if vr.value != null
 		{
 			WriteGlobToMem(vr.value,result)
