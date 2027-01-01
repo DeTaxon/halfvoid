@@ -13,7 +13,13 @@ AppendClass ImContext
 				text = MakeStr(textEdit)
 			}
 		}else{
+			compSize := vec2f(120,22)
+			drawCube(pos,compSize + vec2f(0,5),vec4f(1.0,0.5,0.0,1.0))
+
 			sz := DrawText(pos,text.NonNullStr(),key)
+
+			sz.x = min(sz.x,compSize.x)
+			sz.y = min(sz.y,compSize.y)
 
 			if mousePressIn(pos,sz)
 			{

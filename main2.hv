@@ -1,7 +1,8 @@
 main := !(Vector.{char^} args) -> int
 {
 	// RunFunc()
-	StrTest()
+	// StrTest()
+	Gmm()
 }
 
 RunFunc := !() -> void
@@ -12,7 +13,25 @@ RunFunc := !() -> void
 	// FlacTest()
 	// OpusTest()
 	// ClosureTest()
-	StrTest()
+	// StrTest()
+	
+	Gmm()
+}
+
+GT := class
+{
+	Pos := centf
+
+	this := !() -> void
+	{
+		Pos."this"()
+	}
+	"=" := default
+}
+Gmm := !(args...) -> void
+{
+	c := List.{GT}
+	c.Emplace()
 }
 
 StrTest := !() -> void

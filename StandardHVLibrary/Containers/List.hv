@@ -22,10 +22,12 @@ List := class.{@T} extend TArrayView.{T}
 		return newNode.data
 	}
 
-	Emplace := !(args...) -> void
+	Emplace := !(args...) -> ref T
 	{
 		newNode := createBackNode()
+		assert(newNode != null)
 		newNode.data.this(args...)
+		return newNode.data
 	}
 	PushUniq := !(T itm) -> void
 	{
